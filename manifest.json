@@ -1,9 +1,9 @@
 
 {
   "id": "/Roblox-Studio-Mobile/",
-  "name": "Roblox Studio Mobile",
-  "short_name": "Studio Mobile",
-  "description": "Mobile Roblox creation workspace",
+  "name": "Nova Studio",
+  "short_name": "Nova",
+  "description": "Nova Studio - Mobile Creation Platform",
   "start_url": "/Roblox-Studio-Mobile/",
   "scope": "/Roblox-Studio-Mobile/",
   "display": "standalone",
