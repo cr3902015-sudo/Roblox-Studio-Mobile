@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox Studio Mobile</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#111214;color:#f5f5f5;
+ font-family:Arial,sans-serif;
+}
+button{cursor:pointer;color:white}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:220px;background:#17181b;
+ border-right:1px solid #303136;
+ padding:18px 12px;flex-shrink:0;
+}
+.brand{font-size:19px;font-weight:bold;margin:8px 5px 30px}
+.brand span{color:#aaa;font-weight:normal}
+.nav{
+ display:flex;align-items:center;gap:13px;
+ padding:13px 12px;margin-bottom:5px;
+ border-radius:7px;color:#c8c8c8;
+ cursor:pointer;font-size:14px;
+}
+.nav:hover,.nav.active{background:#303136;color:white}
+.connect{
+ width:100%;padding:12px 8px;
+ border:1px solid #484a50;background:#25272c;
+ border-radius:7px;margin-top:20px;
+}
+main{flex:1;min-width:0;padding:24px}
+.top{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:12px;
+ margin-bottom:25px;
+}
+h1{font-size:24px;margin:0}
+.muted{color:#999;font-size:13px}
+.connectTop{
+ background:#335ce8;border:0;
+ border-radius:6px;padding:11px 15px;
+}
+.banner{
+ min-height:145px;border-radius:9px;
+ padding:25px;
+ background:linear-gradient(110deg,#202b3d,#343c47,#20232a);
+ display:flex;align-items:center;
+ border:1px solid #3b3d43;
+}
+.banner h2{margin:0 0 10px;font-size:21px}
+.banner p{color:#ccc;font-size:13px}
+.blue{
+ background:#315ce9;border:0;
+ padding:11px 17px;border-radius:6px;
+}
+.section{margin-top:28px}
+.sectionHead{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:14px;
+}
+.sectionHead h3{font-size:15px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ gap:13px;
+}
+.card{
+ background:#1c1e22;border:1px solid #303238;
+ border-radius:7px;overflow:hidden;
+ cursor:pointer;min-width:0;
+}
+.card:hover{border-color:#777}
+.thumb{
+ height:110px;display:flex;
+ align-items:center;justify-content:center;
+ font-size:36px;color:#fff;
+ background:linear-gradient(135deg,#344a62,#728a9c);
+}
+.thumb.green{background:linear-gradient(135deg,#315b39,#9bb56c)}
+.thumb.purple{background:linear-gradient(135deg,#44345f,#a18cc9)}
+.thumb.orange{background:linear-gradient(135deg,#805034,#d6a45b)}
+.info{padding:10px}
+.info strong{font-size:13px}
+.info p{font-size:11px;color:#aaa;margin:7px 0}
+.empty{
+ padding:20px;background:#1c1e22;
+ border:1px dashed #444;border-radius:8px;
+ color:#aaa;font-size:13px;
+}
+.hidden{display:none!important}
+@media(max-width:650px){
+ .sidebar{width:65px;padding:12px 6px}
+ .brand{font-size:0;text-align:center;margin:10px 0 25px}
+ .brand:after{content:"R";font-size:22px}
+ .nav{justify-content:center;padding:14px 3px;font-size:0}
+ .nav .ico{font-size:19px}
+ .connect{font-size:0;padding:12px 3px}
+ .connect:after{content:"＋";font-size:20px}
+ main{padding:14px 10px}
+ h1{font-size:19px}
+ .banner{padding:17px;min-height:140px}
+ .banner h2{font-size:18px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .thumb{height:95px}
+ .connectTop{font-size:11px;padding:10px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="brand">ROBLOX <span>STUDIO</span></div>
+
+ <div class="nav" onclick="newProject()">
+  <span class="ico">＋</span> New Experience
+ </div>
+ <div class="nav" onclick="showPage('Recents')">
+  <span class="ico">◷</span> Recents
+ </div>
+ <div class="nav active" onclick="showPage('Home')">
+  <span class="ico">⌂</span> Home
+ </div>
+ <div class="nav" onclick="showPage('Experiences')">
+  <span class="ico">▱</span> Experiences
+ </div>
+ <div class="nav" onclick="showPage('Templates')">
+  <span class="ico">▦</span> Templates
+ </div>
+ <div class="nav" onclick="showPage('Archive')">
+  <span class="ico">▤</span> Archive
+ </div>
+
+ <button class="connect" onclick="connectRoblox()">
+  Connect Roblox
+ </button>
+</aside>
+
+<main>
+ <div class="top">
+  <div>
+   <h1 id="welcome">Welcome to Roblox Studio</h1>
+   <p class="muted" id="subtitle">Create something amazing.</p>
+  </div>
+  <button class="connectTop" onclick="connectRoblox()">
+   Connect Roblox
+  </button>
+ </div>
+
+ <section id="homePage">
+  <div class="banner">
+   <div>
+    <h2>Take a quick tour</h2>
+    <p>Learn the basics of Studio by creating your first playable experience.</p>
+    <button class="blue" onclick="alert('Tutorial próximamente')">
+     Start Learning
+    </button>
+   </div>
+  </div>
+
+  <section class="section">
+   <div class="sectionHead">
+    <h3>My Recent Experiences</h3>
+    <span class="muted">See All</span>
+   </div>
+   <div class="cards" id="recentCards">
+    <div class="card" onclick="openProject('Baseplate')">
+     <div class="thumb">🏗️</div>
+     <div class="info"><strong>Baseplate</strong><p>Private · Local project</p></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="sectionHead"><h3>Open a Template</h3><span class="muted">See All</span></div>
+   <div class="cards">
+    <div class="card" onclick="openProject('Baseplate')">
+     <div class="thumb">⬜</div><div class="info"><strong>Baseplate</strong></div>
+    </div>
+    <div class="card" onclick="openProject('Classic Baseplate')">
+     <div class="thumb">🏞️</div><div class="info"><strong>Classic Baseplate</strong></div>
+    </div>
+    <div class="card" onclick="openProject('Flat Terrain')">
+     <div class="thumb green">🌳</div><div class="info"><strong>Flat Terrain</strong></div>
+    </div>
+    <div class="card" onclick="openProject('Platformer')">
+     <div class="thumb purple">🎮</div><div class="info"><strong>Platformer</strong></div>
+    </div>
+    <div class="card" onclick="openProject('Laser Tag')">
+     <div class="thumb orange">🔫</div><div class="info"><strong>Laser Tag</strong></div>
+    </div>
+    <div class="card" onclick="openProject('UGC Homestore')">
+     <div class="thumb">🏬</div><div class="info"><strong>UGC Homestore</strong></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="sectionHead"><h3>Discover Studio</h3></div>
+   <div class="cards">
+    <div class="card"><div class="thumb">📚</div><div class="info"><strong>Sketch Series</strong><p>Learn Studio basics</p></div></div>
+    <div class="card"><div class="thumb green">🌐</div><div class="info"><strong>Tutorials</strong><p>Learn new skills</p></div></div>
+    <div class="card"><div class="thumb purple">💻</div><div class="info"><strong>Roblox Principles</strong><p>Explore development</p></div></div>
+   </div>
+  </section>
+ </section>
+
+ <section id="otherPage" class="hidden">
+  <h2 id="pageTitle"></h2>
+  <div id="pageContent" class="empty">Your projects will appear here.</div>
+ </section>
+</main>
+</div>
+
+<script>
+let connected=false;
+
+function showPage(name){
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ event.currentTarget.classList.add('active');
+
+ document.getElementById('homePage').classList.toggle('hidden',name!=='Home');
+ document.getElementById('otherPage').classList.toggle('hidden',name==='Home');
+ document.getElementById('welcome').textContent=
+  name==='Home'?'Welcome to Roblox Studio':name;
+ document.getElementById('subtitle').textContent=
+  name==='Home'?'Create something amazing.':'Manage your projects.';
+ document.getElementById('pageTitle').textContent=name;
+}
+
+function connectRoblox(){
+ alert('La conexión oficial con Roblox OAuth se configurará en una siguiente etapa. Nunca escribas tu contraseña de Roblox dentro de esta aplicación.');
+}
+
+function newProject(){
+ showPage('Templates');
+}
+
+function openProject(name){
+ alert('Proyecto seleccionado: '+name+'. El editor 3D se construirá en la siguiente etapa.');
+}
+</script>
+</body>
+</html>
